@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap');
+
+@theme {
+  --font-tajawal: "Tajawal", "sans-serif";
+  --color-corporate-blue: #2563eb;
+  --color-corporate-gold: #eab308;
+  --color-corporate-slate: #0f172a;
+  --color-corporate-bgLight: #f8fafc;
+}
+
+html, body, #root {
+  font-family: "Tajawal", sans-serif;
+  background-color: #f8fafc;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* Ensure user-select: text overrides any parent select-none for copyability */
+.select-text, .select-text * {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+/* Subtle corporate grid pattern background */
+.professional-bg {
+  background-color: #f8fafc;
+  background-image: 
+    radial-gradient(#cbd5e1 0.75px, transparent 0.75px), 
+    radial-gradient(#cbd5e1 0.75px, #f8fafc 0.75px);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Custom scrollbar matching Serious Business UI */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-left: 1px solid #e2e8f0;
+}
+::-webkit-scrollbar-thumb {
+  background: #0f172a;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}
+
+/* Premium pointer hover effects for links, cards, buttons and interactive elements */
+a, button, select, input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], label, tr.hover\:bg-slate-50\/75, [role="button"] {
+  cursor: pointer !important;
+}
+
+.premium-hover-link {
+  position: relative;
+  transition: color 0.2s ease-in-out;
+}
+
+.premium-hover-link::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2.5px;
+  bottom: -2px;
+  left: 0;
+  background-color: var(--color-corporate-blue);
+  transform-origin: bottom right;
+  transition: transform 0.25s ease-out;
+}
+
+.premium-hover-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Fine-tune transition animations */
+button, link, a {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Toast slide-in animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Formal Corporate Reset: Enabled Rounded Corners & Modern Styling */
+
+/* Mouse Cursors Rules */
+input[type="text"], input[type="email"], input[type="phone"], input[type="password"], textarea, input:not([type="button"]):not([type="submit"]):not([type="checkbox"]):not([type="radio"]) {
+  cursor: text !important;
+}
+button, select, a, input[type="button"], input[type="submit"], input[type="checkbox"], input[type="radio"], [role="button"], .cursor-pointer {
+  cursor: pointer !important;
+}
+
+/* Typography Recalibration */
+h1 {
+  font-size: 1.25rem; /* text-xl */
+}
+h2 {
+  font-size: 1.125rem; /* text-lg */
+}
+
+/* Enterprise-Grade Tables */
+.enterprise-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem !important; /* text-sm */
+  text-align: right;
+}
+.enterprise-table th {
+  background-color: #f8fafc;
+  color: #334155;
+  font-weight: 700;
+  border-bottom: 2px solid #cbd5e1;
+  padding: 0.75rem 1rem;
+}
+.enterprise-table tr:nth-child(even) {
+  background-color: #f8fafc; /* Zebra striping */
+}
+.enterprise-table tr:hover {
+  background-color: #f1f5f9 !important; /* Hover effect */
+}
+.enterprise-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* Enabled soft modern shadows for deep visual layers */
+
+/* Ensure inputs and buttons stand out clearly with minimal corporate borders */
+input, select, textarea {
+  border: 1px solid #cbd5e1;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #2563eb !important;
+  outline: none !important;
+}
+
+/* Perfect Circle Notification Badge with Pulse Effect */
+.notification-badge-circle {
+  border-radius: 9999px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.notification-badge-circle::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 9999px !important;
+  background-color: inherit;
+  opacity: 0.6;
+  animation: pulse-badge 1.5s infinite ease-in-out;
+  z-index: 10;
+}
+@keyframes pulse-badge {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.3s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+/* Formal Sharp Identity: Zero rounding for Sidebar, Sidebar container, and Main Headers */
+.w-64, header, .header, .rounded-none {
+  border-radius: 0px !important;
+}
+
+/* Sidebar navigation links are strictly rounded-none */
+.w-64 a, .w-64 button:not(.rounded-full) {
+  border-radius: 0px !important;
+}
+
+/* Notification badges, counters, and circular icons must be perfectly circular */
+.rounded-full, .notification-badge-circle, .w-64 span.bg-corporate-blue {
+  border-radius: 9999px !important;
+}
+
+/* Beautiful modern shadows for depth */
+.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03) !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Modern Enterprise Tables & Zebra Striping */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  width: 100%;
+}
+
+tr {
+  transition: background-color 0.2s ease-in-out;
+}
+
+tbody tr:nth-child(even) {
+  background-color: rgba(248, 250, 252, 0.6) !important;
+}
+
+tbody tr:hover {
+  background-color: #f1f5f9 !important;
+}
+
+th {
+  background-color: #f8fafc !important;
+  color: #475569 !important;
+  font-weight: 700 !important;
+  padding: 0.75rem 1rem !important;
+  border-bottom: 2px solid #e2e8f0 !important;
+}
+
+td {
+  padding: 0.75rem 1rem !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  border-left: none !important;
+}
+
+/* Force standard cursors */
+input, textarea {
+  cursor: text !important;
+}
+
+button, a, select, [role="button"], tr.hover\:bg-slate-50\/75, tr.cursor-pointer, .cursor-pointer {
+  cursor: pointer !important;
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
